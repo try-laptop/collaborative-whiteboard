@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: collaboard-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: MONGODB_URI
+        fromDatabase:
+          name: collaboard-db
+          property: connectionString
+
+databases:
+  - name: collaboard-db
+    plan: free
